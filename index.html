@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>동동 비서실</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="동동 비서실 — 오늘의 작업 현황판">
+<meta name="theme-color" content="#FFFDF7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="동동 비서실">
+<meta property="og:title" content="동동 비서실">
+<meta property="og:description" content="오늘의 작업 현황판">
+<meta property="og:image" content="dongdong-desk.jpg">
+<meta property="og:type" content="website">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<style>
+  :root{
+    --cream:#FFFDF7;
+    --card:#FFFFFF;
+    --line:#F1E6D2;
+    --ink:#3B2E1E;
+    --muted:#8B7A63;
+    --yellow:#FFCE3A;
+    --yellow-deep:#F5B400;
+    --brown:#6B4E1F;
+    --green:#4F9E6A;
+    --red:#E8543F;
+    --blue:#4B7BD4;
+    --purple:#8A6BD1;
+    --shadow:0 2px 4px rgba(120,90,40,.05), 0 10px 24px -12px rgba(120,90,40,.28);
+    --radius:22px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:
+      radial-gradient(900px 420px at 12% -8%, #FFF3D0 0%, rgba(255,243,208,0) 62%),
+      radial-gradient(700px 380px at 100% 4%, #FFEFE2 0%, rgba(255,239,226,0) 58%),
+      var(--cream);
+    background-attachment:fixed;
+    color:var(--ink);
+    font-family:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", "Segoe UI", Roboto, sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{
+    max-width:760px;
+    margin:0 auto;
+    padding:calc(14px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom));
+  }
+
+  /* ---------- header ---------- */
+  header{
+    display:flex;align-items:center;gap:10px;
+    padding:6px 2px 16px;
+  }
+  .badge{
+    width:42px;height:42px;flex:0 0 42px;
+    display:grid;place-items:center;
+    border-radius:14px;
+    background:linear-gradient(160deg,#FFE07A 0%, #FFCB2E 55%, #F7B500 100%);
+    color:#5A3C0C;
+    font-weight:900;font-size:20px;line-height:1;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.75), inset 0 -2px 4px rgba(150,100,0,.18), 0 6px 14px -8px rgba(200,140,0,.9);
+    padding-bottom:3px;
+  }
+  .titles{flex:1;min-width:0}
+  h1{
+    margin:0;font-size:19px;font-weight:800;letter-spacing:-.3px;
+  }
+  .subtitle{
+    margin:1px 0 0;font-size:12px;color:var(--muted);font-weight:500;
+  }
+  .live{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:6px 11px;border-radius:999px;
+    background:#fff;border:1px solid var(--line);
+    font-size:11px;font-weight:700;color:#6B5A43;white-space:nowrap;
+    box-shadow:0 2px 6px -3px rgba(120,90,40,.4);
+  }
+  .dot{
+    width:7px;height:7px;border-radius:50%;background:var(--red);
+    box-shadow:0 0 0 0 rgba(232,84,63,.55);
+    animation:pulse 1.9s ease-out infinite;
+  }
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(232,84,63,.55)}
+    70%{box-shadow:0 0 0 7px rgba(232,84,63,0)}
+    100%{box-shadow:0 0 0 0 rgba(232,84,63,0)}
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    border-radius:26px;
+    overflow:hidden;
+    background:#F6E7CB;
+    box-shadow:var(--shadow);
+    border:1px solid var(--line);
+    margin-bottom:14px;
+  }
+  .hero img{
+    display:block;width:100%;height:auto;
+    aspect-ratio:16/13;object-fit:cover;
+    object-position:center 46%;
+  }
+  .hero .veil{
+    position:absolute;inset:auto 0 0 0;height:52%;
+    background:linear-gradient(to top, rgba(60,38,12,.38), rgba(60,38,12,0));
+    pointer-events:none;
+  }
+  .bubble{
+    position:absolute;left:12px;right:12px;bottom:12px;
+    background:rgba(255,255,255,.96);
+    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+    border-radius:18px;
+    padding:11px 14px;
+    font-size:13.5px;font-weight:600;line-height:1.45;
+    color:#4A3A22;
+    box-shadow:0 8px 20px -10px rgba(60,38,12,.55);
+  }
+  .bubble .who{
+    display:block;font-size:10.5px;font-weight:800;letter-spacing:.4px;
+    color:var(--yellow-deep);margin-bottom:2px;
+  }
+  .bubble::after{
+    content:"";position:absolute;left:26px;bottom:-7px;
+    width:14px;height:14px;background:rgba(255,255,255,.96);
+    transform:rotate(45deg);border-radius:3px;
+  }
+
+  /* ---------- stat tiles ---------- */
+  .tiles{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;
+    margin:0 0 22px;
+  }
+  .tile{
+    position:relative;
+    background:var(--card);border:1px solid var(--line);border-radius:20px;
+    padding:13px 13px 12px;
+    box-shadow:var(--shadow);
+    overflow:hidden;
+  }
+  .tile::before{
+    content:"";position:absolute;inset:0 auto 0 0;width:4px;
+    background:var(--accent,var(--yellow));
+    opacity:.9;
+  }
+  .tile .ico{font-size:15px;line-height:1}
+  .tile .label{
+    font-size:11.5px;font-weight:700;color:var(--muted);
+    margin:6px 0 3px;letter-spacing:-.1px;
+  }
+  .tile .value{
+    font-size:19px;font-weight:800;letter-spacing:-.5px;line-height:1.25;
+  }
+  .tile .value small{font-size:12px;font-weight:700;color:var(--muted);margin-left:2px}
+  .tile .note{
+    font-size:11px;color:var(--muted);margin-top:4px;font-weight:500;
+  }
+
+  /* ---------- sections ---------- */
+  .section-title{
+    display:flex;align-items:center;gap:7px;
+    font-size:12px;font-weight:800;color:#9A8668;
+    letter-spacing:.6px;text-transform:uppercase;
+    margin:0 4px 9px;
+  }
+  .section-title::after{
+    content:"";flex:1;height:1px;background:linear-gradient(to right,var(--line),rgba(241,230,210,0));
+  }
+
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    padding:16px;margin-bottom:12px;
+  }
+  .card-head{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px}
+  .card-head .emoji{font-size:19px;line-height:1.2}
+  .card-head h2{
+    margin:0;font-size:14.5px;font-weight:800;letter-spacing:-.2px;flex:1;
+  }
+  .card-head .cap{font-size:11px;color:var(--muted);font-weight:600;margin-top:3px}
+  .chip{
+    display:inline-flex;align-items:center;gap:4px;
+    padding:4px 9px;border-radius:999px;
+    font-size:10.5px;font-weight:800;white-space:nowrap;
+    background:#FFF6DC;color:#9A6E00;border:1px solid #F8E3A8;
+  }
+  .chip.green{background:#EDF8F0;color:#2F7D4E;border-color:#CDEBD8}
+  .chip.blue{background:#EDF3FD;color:#3560AE;border-color:#D3E1F8}
+  .chip.purple{background:#F3EFFC;color:#6A4FB8;border-color:#E2D8F7}
+  .chip.gray{background:#F7F4EE;color:#8B7A63;border-color:#ECE3D3}
+
+  .body-text{
+    margin:0;font-size:12.5px;color:#6E5D46;line-height:1.6;
+  }
+  .body-text b{color:var(--ink);font-weight:700}
+
+  /* progress */
+  .bar{
+    height:7px;border-radius:99px;background:#F3EADB;overflow:hidden;margin:11px 0 6px;
+  }
+  .bar span{
+    display:block;height:100%;border-radius:99px;
+    background:linear-gradient(90deg,#FFD75E,#F5B400);
+  }
+  .bar.g span{background:linear-gradient(90deg,#7FD19B,#3E8F5E)}
+  .bar-meta{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);font-weight:600}
+
+  /* rows */
+  .rows{list-style:none;margin:2px 0 0;padding:0}
+  .rows li{
+    display:flex;align-items:center;gap:10px;
+    padding:11px 0;border-top:1px dashed #EFE4D0;
+  }
+  .rows li:first-child{border-top:0;padding-top:4px}
+  .rows .avatar{
+    width:32px;height:32px;flex:0 0 32px;border-radius:10px;
+    display:grid;place-items:center;font-size:15px;
+    background:#FFF8E8;border:1px solid #F5E7C8;
+  }
+  .rows .mid{flex:1;min-width:0}
+  .rows .name{
+    font-size:12.8px;font-weight:700;letter-spacing:-.2px;
+    display:block;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .rows .meta{font-size:11px;color:var(--muted);font-weight:500;margin-top:1px}
+  .rows .right{text-align:right;flex:0 0 auto}
+  .rows .dday{
+    font-size:11px;font-weight:800;color:#9A6E00;
+    background:#FFF6DC;border:1px solid #F8E3A8;border-radius:8px;
+    padding:2px 7px;display:inline-block;
+  }
+  .rows .time{display:block;font-size:10px;color:var(--muted);font-weight:600;margin-top:3px}
+  .rows .num{font-size:13px;font-weight:800}
+  .rows .num small{font-size:10.5px;color:var(--muted);font-weight:700}
+
+  /* score pill */
+  .score{
+    display:flex;align-items:center;gap:8px;
+    margin-top:12px;padding:10px 12px;border-radius:14px;
+    background:linear-gradient(135deg,#FFF8E4,#FFFDF7);
+    border:1px solid #F6E7C4;
+  }
+  .score .k{font-size:11px;font-weight:700;color:var(--muted)}
+  .score .v{margin-left:auto;font-size:15px;font-weight:900;color:#8A5B00;letter-spacing:-.4px}
+
+  footer{
+    text-align:center;padding:18px 8px 6px;
+    font-size:10.5px;color:#B3A48D;line-height:1.7;font-weight:500;
+  }
+  footer .dots{letter-spacing:3px;color:#E4D6BD;font-size:9px;display:block;margin-bottom:6px}
+
+  @media (min-width:560px){
+    .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .hero img{aspect-ratio:16/9}
+    .bubble{left:16px;right:auto;max-width:62%;font-size:14.5px}
+    h1{font-size:21px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .dot{animation:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="badge" aria-hidden="true">ㄷ</div>
+    <div class="titles">
+      <h1>동동 비서실</h1>
+      <p class="subtitle">우정은님의 오늘 업무 현황</p>
+    </div>
+    <div class="live"><span class="dot" aria-hidden="true"></span>LIVE · 2026.11.30</div>
+  </header>
+
+  <section class="hero">
+    <img src="dongdong-desk.jpg" alt="책상에 앉아 있는 동동" width="1000" height="1000" loading="eager">
+    <div class="veil"></div>
+    <div class="bubble">
+      <span class="who">동동</span>
+      오늘 쿠팡 리뷰 12건 완료, 체험단 3건 신청 끝냈어요!
+    </div>
+  </section>
+
+  <section class="tiles" aria-label="요약">
+    <div class="tile" style="--accent:#4F9E6A">
+      <div class="ico">📝</div>
+      <div class="label">네이버 블로그</div>
+      <div class="value">0건 <small>발행</small></div>
+      <div class="note">첫 글 준비 중</div>
+    </div>
+    <div class="tile" style="--accent:#E8543F">
+      <div class="ico">🎁</div>
+      <div class="label">체험단 응모</div>
+      <div class="value">3건 <small>대기</small></div>
+      <div class="note">12/2·3·7 발표</div>
+    </div>
+    <div class="tile" style="--accent:#F5B400">
+      <div class="ico">🛒</div>
+      <div class="label">쿠팡 리뷰</div>
+      <div class="value">12건 <small>완료</small></div>
+      <div class="note">남은 34건 · 1,805점</div>
+    </div>
+    <div class="tile" style="--accent:#8A6BD1">
+      <div class="ico">🌱</div>
+      <div class="label">네이버 카페</div>
+      <div class="value">씨앗 <small>1단계</small></div>
+      <div class="note">토이초이스</div>
+    </div>
+  </section>
+
+  <div class="section-title">상세 현황</div>
+
+  <section class="card">
+    <div class="card-head">
+      <span class="emoji">📝</span>
+      <div style="flex:1">
+        <h2>네이버 블로그 &amp; 홈판</h2>
+        <div class="cap">방문 장소 후기 또는 실사용 리뷰</div>
+      </div>
+      <span class="chip">첫 글 준비 중</span>
+    </div>
+    <p class="body-text">
+      아직 발행된 글이 없어요. <b>방문 장소 후기</b>나 <b>실사용 리뷰</b> 중 첫 글 주제를 고르는 중이고,
+      사진과 초안을 정리하면 바로 올릴 수 있어요.
+    </p>
+    <div class="bar" role="img" aria-label="발행 0건 / 목표 1건"><span style="width:6%"></span></div>
+    <div class="bar-meta"><span>발행 0건</span><span>목표 1건</span></div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <span class="emoji">🎁</span>
+      <div style="flex:1">
+        <h2>네이버 무료체험단</h2>
+        <div class="cap">3건 응모 완료 · 발표 대기</div>
+      </div>
+      <span class="chip purple">3건 대기</span>
+    </div>
+    <ul class="rows">
+      <li>
+        <span class="avatar">🧴</span>
+        <span class="mid">
+          <span class="name">닥터올가 베리어 플루이드</span>
+          <span class="meta">12월 2일 (수) 오전 10:00 발표</span>
+        </span>
+        <span class="right"><span class="dday">D-2</span></span>
+      </li>
+      <li>
+        <span class="avatar">🧖</span>
+        <span class="mid">
+          <span class="name">후르디아 텐션 마스크</span>
+          <span class="meta">12월 3일 (목) 오전 09:00 발표</span>
+        </span>
+        <span class="right"><span class="dday">D-3</span></span>
+      </li>
+      <li>
+        <span class="avatar">🍊</span>
+        <span class="mid">
+          <span class="name">과일나라 때필링</span>
+          <span class="meta">12월 7일 (월) 오후 05:00 발표</span>
+        </span>
+        <span class="right"><span class="dday">D-7</span></span>
+      </li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <span class="emoji">🛒</span>
+      <div style="flex:1">
+        <h2>쇼핑몰 리뷰 현황</h2>
+        <div class="cap">쿠팡 · G마켓 · 네이버</div>
+      </div>
+      <span class="chip green">완료 14건</span>
+    </div>
+
+    <ul class="rows">
+      <li>
+        <span class="avatar" style="background:#FFF1EC;border-color:#FADFD6">🟠</span>
+        <span class="mid">
+          <span class="name">쿠팡 리뷰</span>
+          <span class="meta">완료 12건 · 남은 34건</span>
+        </span>
+        <span class="right"><span class="num">12<small> / 46</small></span></span>
+      </li>
+      <li>
+        <span class="avatar" style="background:#EFF8F1;border-color:#D6EEDE">🟢</span>
+        <span class="mid">
+          <span class="name">G마켓 · 문중김치</span>
+          <span class="meta">리뷰 작성 완료</span>
+        </span>
+        <span class="right"><span class="num">1<small> 건</small></span></span>
+      </li>
+      <li>
+        <span class="avatar" style="background:#EDF8EE;border-color:#D3EFD7">🟩</span>
+        <span class="mid">
+          <span class="name">네이버 · 스완슨 베르베린</span>
+          <span class="meta">리뷰 작성 완료</span>
+        </span>
+        <span class="right"><span class="num">1<small> 건</small></span></span>
+      </li>
+    </ul>
+
+    <div class="bar" role="img" aria-label="쿠팡 리뷰 12건 완료, 46건 중"><span style="width:26%"></span></div>
+    <div class="bar-meta"><span>쿠팡 리뷰 26% 진행</span><span>34건 남음</span></div>
+
+    <div class="score">
+      <span>⭐</span>
+      <span class="k">쿠팡 리뷰어 점수</span>
+      <span class="v">1,805점</span>
+    </div>
+  </section>
+
+  <footer>
+    <span class="dots">· · ·</span>
+    동동 비서실 · 오늘도 조용히 일하고 있어요<br>
+    휴대폰 브라우저 메뉴에서 <b>홈 화면에 추가</b>를 누르면 앱처럼 열려요
+  </footer>
+
+</div>
+</body>
+</html>
